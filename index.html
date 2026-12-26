@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zalya Books — Первый Независимый Книжный в Ингушетии</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M1 3l15 5v23L1 26zm18 5 15-5v23l-15 5zM7 0l10 3v3L7 2zM29 0 19 3v3l10-4z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C8 17 2 13 2 7.8A5.6 5.6 0 0 1 12 4.6 5.6 5.6 0 0 1 22 7.8C22 13 16 17 12 21Z"/></symbol>
+
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M15 5L22 12 15 19"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#"><svg><use href="#logo"/></svg>Zalya Books</a>
+<nav><a href="#catalog">Каталог</a><button data-week>Подборки</button><a href="#club">Книжный клуб</a><button id="about">О нас</button></nav>
+<label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search" aria-label="Поиск по названию или автору" placeholder="Найти книгу"></label>
+<button id="saved" aria-label="Избранное"><svg><use href="#heart"/></svg><span>Избранное</span><b>0</b></button>
+</div><div id="suggestions" hidden></div></header>
+<main>
+<div class="hero-band"><section class="hero wrap">
+<div class="copy">
+<div class="label"><svg><use href="#logo"/></svg>Первый Независимый Книжный в Ингушетии</div>
+<h1>Книги, которые<br>остаются <em>с вами.</em></h1>
+<p>Собирайте личную библиотеку и обсуждайте прочитанное в клубе Zalya Books.</p>
+<a class="btn primary" href="#catalog">Смотреть каталог <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="stage"><div class="art panel"><div class="float"><img src="assets/hero-books.png" width="1600" height="1600" fetchpriority="high" alt="Три книги Zalya Books в синем, светло-сером и графитовом переплётах"></div></div></div>
+</section></div>
+<section id="catalog" class="wrap"><div class="heading"><h2 id="sectionTitle">Каталог книг</h2><select aria-label="Сортировка" id="sort"><option value="">Рекомендуем</option><option value="0">По названию</option><option value="1">По автору</option><option value="3">Сначала новые</option></select></div>
+<div id="genres"></div><div id="grid"></div>
+</section>
+<section class="wrap community" aria-labelledby="community-title">
+<h2 id="community-title">Книжный клуб и подборки</h2>
+<div class="end">
+<section class="panel weekly">
+<div class="label">Подборка недели</div>
+<h3>Знакомый мир<br>чужими глазами</h3>
+<button class="btn" data-week>Смотреть подборку <svg><use href="#arrow"/></svg></button>
+<div class="stack" aria-hidden="true"></div>
+</section>
+<section class="panel"><div class="label">Цитата дня</div><blockquote></blockquote><div class="heading"><cite></cite><button class="round" id="next" aria-label="Следующая цитата"><svg><use href="#arrow"/></svg></button></div></section>
+<section id="club" class="panel"><svg class="club-logo" aria-hidden="true"><use href="#logo"/></svg><h3>Читаем вместе</h3><p>Раз в месяц выбираем одну книгу и встречаемся, чтобы поговорить о ней. Оставьте адрес для приглашения.</p>
+<form><input type="email" required placeholder="Ваш email" aria-label="Ваш email"><button class="btn primary">Подписаться</button></form><small role="status">Демо-форма сохраняет заявку только в этом браузере.</small></section></div>
+</section>
+</main>
+<div class="footer-band"><footer class="wrap">© Zalya Books <a href="#">Наверх ↑</a></footer></div>
+<dialog class="panel" aria-label="Подробности"><button class="round" id="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
+</body></html>
