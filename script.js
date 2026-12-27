@@ -1,3 +1,4 @@
+const storeLink=document.querySelector('footer .store-address').outerHTML
 const $=s=>document.querySelector(s)
 const books=[
 ['Мастер и Маргарита','Михаил Булгаков',1,1966,'#27534b','В Москве появляется профессор, который заранее знает, чем закончится вечер на Патриарших. В разговор о судьбе вмешиваются театр, древний Ершалаим и любовь, ради которой Маргарита готова на любую сделку.','M15 87V56L24 65V39L30 29L36 39V60H44V32L50 9L56 32V60H65V49L72 35L79 49V64L85 57V87ZM42 87V74Q50 59 58 74V87'],
@@ -114,12 +115,12 @@ function render(animate=false){
  return `<article class="panel" data-id="${i}"><button class="details" data-book="${i}" aria-label="Подробнее — ${t}"><span class="shelf"><span class="volume" style="--binding:${bg}">
  <span class="spread"><span class="teaser">${teasers[i]}</span><span class="folio">01</span></span>
  <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
- <span class="hinge"><span class="board"><span class="liner"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="cover print${i%4}" style="--bg:${bg};--paper:${['#e7e4d7','#efdfcc','#eed8cc','#dce2e8'][i%4]}"><small>${a}</small><span class="booktitle">${t}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${path}"/></svg><span class="edition">ZALYA &nbsp; / &nbsp; ${String(i+1).padStart(2,'0')}</span></span></span></span></span></span><span class="genre">${genres[g]}</span><span class="title">${t}</span><span class="author">${a}</span></button><div class="tools"><button class="read" data-book="${i}" ${books[i][7]?'data-read':''}>${books[i][7]?'Читать':'Быстрый просмотр'}</button>${heart(i)}</div></article>`
+ <span class="hinge"><span class="board"><span class="liner"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="cover print${i%4}" style="--bg:${bg};--paper:${['#e7e4d7','#efdfcc','#eed8cc','#dce2e8'][i%4]}"><small>${a}</small><span class="booktitle">${t}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${path}"/></svg><span class="edition">ZALYA &nbsp; / &nbsp; ${String(i+1).padStart(2,'0')}</span></span></span></span></span></span><span class="genre">${genres[g]}</span><span class="title">${t}</span><span class="author">${a}</span></button>${storeLink}<div class="tools"><button class="read" data-book="${i}" ${books[i][7]?'data-read':''}>${books[i][7]?'Читать':'Быстрый просмотр'}</button>${heart(i)}</div></article>`
  }).join('')||'<div style="grid-column:1/-1"><p>'+((mode==='saved'&&!liked.size)?'Здесь появятся книги, которые вы отметите сердцем.':'По этим условиям книг не найдено.')+'</p><button class="btn" data-reset>Показать все книги</button></div>'
  if(finish)finish()
  observe(grid.querySelectorAll("article:not(.leaving)"))
 }
-function show(html){$('#inside').innerHTML=html;if(!modal.open)modal.showModal()}
+function show(html){$('#inside').innerHTML=html+storeLink;if(!modal.open)modal.showModal()}
 function details(i){
  active=i
  const [t,a,g,y,,desc,,excerpt]=books[i]
