@@ -196,8 +196,8 @@ function quote(){$('blockquote').textContent='«'+quotes[q][0]+'»';$('cite').te
 $('#next').onclick=()=>{q=(q+1)%quotes.length;quote()}
 $('form').onsubmit=e=>{
  e.preventDefault()
- try{localStorage.zalyaClub=$('form input').value.trim();$('#club small').textContent='Заявка сохранена в этом браузере. Отправка писем не подключена.';e.target.reset()}
- catch{$('#club small').textContent='Браузер не разрешает сохранять данные.'}
+ try{localStorage.zalyaNewsletter=$('form input').value.trim();$('#publisher small').textContent='Заявка сохранена в этом браузере. Отправка писем не подключена.';e.target.reset()}
+ catch{$('#publisher small').textContent='Браузер не разрешает сохранять данные.'}
 }
 const stage=$('.stage')
 stage.addEventListener('pointermove',e=>{

@@ -94,7 +94,7 @@ article,.end section,#catalog .heading,#genres{transition:opacity .55s,translate
 
 blockquote{font-size:clamp(22px,2vw,32px);line-height:1.25;margin:28px 0;font-weight:600}
 cite,small,footer{color:var(--gray);font-style:normal}
-#club p{margin:18px 0}
+#publisher p{margin:18px 0}
 form{margin-bottom:10px;border-radius:999px;background:var(--page);padding:5px 5px 5px 18px}
 form .btn{padding:13px 19px;font-size:14px}
 footer.wrap{padding:40px 0}
@@ -227,8 +227,8 @@ article{overflow:hidden}
 .stack .edition{font-size:1.2cqw}
 .stack .cover svg{flex-basis:15cqw}
 .weekly:hover .stack .cover:nth-child(2){transform:translate(-50%,-10%) rotate(2deg)}
-.club-logo{width:40px;height:40px;color:var(--accent);margin-bottom:24px}
-#club small{margin-top:4px}
+.publisher-logo{width:40px;height:40px;color:var(--accent);margin-bottom:24px}
+#publisher small{margin-top:4px}
 @media(max-width:980px){
  .end{grid-template-columns:1fr 1fr}
  .end .weekly{grid-row:auto;grid-column:1/-1;min-height:285px}
